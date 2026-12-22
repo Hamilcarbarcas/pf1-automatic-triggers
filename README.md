@@ -3,7 +3,7 @@
 A Foundry VTT module for the PF1 system that automatically executes actions on items when combat lifecycle events occur. 
 
 **Version:** 1.0.0  
-**Foundry VTT Compatibility:** v13  
+**Foundry VTT Compatibility:** v14 (PF1 12.0 or later)  
 **Manifest URL:** `https://github.com/Hamilcarbarcas/pf1-automatic-triggers/releases/latest/download/module.json`
 
 ## Features
@@ -16,14 +16,16 @@ A Foundry VTT module for the PF1 system that automatically executes actions on i
   - **Round Start** — When a new round begins (affects all combatants)
 
 - **Configurable Actions**: Each trigger can perform one of five actions:
-  - **`use`** — Uses the item (full use flow — script calls, chat output, charge deduction)
-  - **`toggle`** — Flip the item's active state
-  - **`on`** — Activate the item
-  - **`off`** — Deactivate the item
+  - **`use`**: uses the item (full use flow: script calls, chat output, charge deduction). The item needs an action; one without is skipped with a console error
+  - **`toggle`**: flips the item's active state (buffs, features, equipped gear, implants)
+  - **`on`**: activates the item
+  - **`off`**: deactivates the item
   - **`delete`** — Remove the item from the actor
 
 - **Multiple Triggers**: A single item can have flags for multiple events
-- **GM-Only Processing**: All trigger logic runs on the GM client to avoid duplicate execution
+- **GM-Only Processing**: All trigger logic runs on the active GM's client to avoid duplicate execution, whoever advances the turn
+- **Forward Only**: Stepping combat backward runs nothing
+- **One Failure Stays Local**: An item whose trigger fails is reported in the console; the other items still run
 
 ## Usage
 
@@ -104,6 +106,6 @@ Add boolean flags `onCombatStart_on` and `onCombatEnd_off` — the buff activate
 
 ## Compatibility
 
-- **Minimum Foundry Version**: 13
-- **Verified Version**: 13
-- **Required System**: Pathfinder 1e
+- **Minimum Foundry Version**: 14
+- **Verified Version**: 14.371
+- **Required System**: Pathfinder 1e 12.0 or later
